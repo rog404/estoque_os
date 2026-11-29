@@ -405,8 +405,8 @@ msgstr ""
 #: lib/estoque_os_web/live/box_live/count.ex:164
 #: lib/estoque_os_web/live/box_live/count.ex:217
 #: lib/estoque_os_web/live/box_live/lookup.ex:200
-#: lib/estoque_os_web/live/box_live/show.ex:88
-#: lib/estoque_os_web/live/box_live/show.ex:150
+#: lib/estoque_os_web/live/box_live/show.ex:90
+#: lib/estoque_os_web/live/box_live/show.ex:155
 #: lib/estoque_os_web/live/entry_live/new.ex:357
 #: lib/estoque_os_web/live/invoice_live/show.ex:187
 #: lib/estoque_os_web/live/invoice_live/show.ex:395
@@ -475,8 +475,8 @@ msgstr ""
 #: lib/estoque_os_web/live/box_live/count.ex:163
 #: lib/estoque_os_web/live/box_live/count.ex:216
 #: lib/estoque_os_web/live/box_live/lookup.ex:196
-#: lib/estoque_os_web/live/box_live/show.ex:87
-#: lib/estoque_os_web/live/box_live/show.ex:146
+#: lib/estoque_os_web/live/box_live/show.ex:89
+#: lib/estoque_os_web/live/box_live/show.ex:151
 #: lib/estoque_os_web/live/entry_live/new.ex:112
 #: lib/estoque_os_web/live/invoice_live/show.ex:182
 #: lib/estoque_os_web/live/invoice_live/show.ex:280
@@ -646,8 +646,8 @@ msgstr ""
 #: lib/estoque_os_web/live/audit_report_live/index.ex:202
 #: lib/estoque_os_web/live/box_live/count.ex:101
 #: lib/estoque_os_web/live/box_live/lookup.ex:201
-#: lib/estoque_os_web/live/box_live/show.ex:89
-#: lib/estoque_os_web/live/box_live/show.ex:151
+#: lib/estoque_os_web/live/box_live/show.ex:91
+#: lib/estoque_os_web/live/box_live/show.ex:156
 #: lib/estoque_os_web/live/entry_live/new.ex:372
 #: lib/estoque_os_web/live/invoice_live/show.ex:406
 #: lib/estoque_os_web/live/product_live/show.ex:299
@@ -679,7 +679,7 @@ msgstr ""
 
 #: lib/estoque_os_web/live/audit_report_live/index.ex:205
 #: lib/estoque_os_web/live/box_live/lookup.ex:202
-#: lib/estoque_os_web/live/box_live/show.ex:90
+#: lib/estoque_os_web/live/box_live/show.ex:92
 #: lib/estoque_os_web/live/entry_live/new.ex:343
 #: lib/estoque_os_web/live/invoice_live/show.ex:192
 #: lib/estoque_os_web/live/issue_live/index.ex:412
@@ -807,8 +807,8 @@ msgstr ""
 #: lib/estoque_os_web/live/box_live/count.ex:165
 #: lib/estoque_os_web/live/box_live/count.ex:218
 #: lib/estoque_os_web/live/box_live/lookup.ex:200
-#: lib/estoque_os_web/live/box_live/show.ex:88
-#: lib/estoque_os_web/live/box_live/show.ex:150
+#: lib/estoque_os_web/live/box_live/show.ex:90
+#: lib/estoque_os_web/live/box_live/show.ex:155
 #: lib/estoque_os_web/live/home_live/index.ex:225
 #: lib/estoque_os_web/live/issue_live/index.ex:191
 #: lib/estoque_os_web/live/issue_live/index.ex:542
@@ -974,7 +974,7 @@ msgstr ""
 
 #: lib/estoque_os_web/live/box_live/count.ex:242
 #: lib/estoque_os_web/live/box_live/lookup.ex:88
-#: lib/estoque_os_web/live/box_live/show.ex:292
+#: lib/estoque_os_web/live/box_live/show.ex:301
 #: lib/estoque_os_web/live/home_live/index.ex:549
 #, elixir-autogen, elixir-format
 msgid "counted on %{date}"
@@ -1002,7 +1002,7 @@ msgstr ""
 #: lib/estoque_os_web/live/box_live/count.ex:239
 #: lib/estoque_os_web/live/box_live/index.ex:225
 #: lib/estoque_os_web/live/box_live/lookup.ex:85
-#: lib/estoque_os_web/live/box_live/show.ex:289
+#: lib/estoque_os_web/live/box_live/show.ex:298
 #: lib/estoque_os_web/live/home_live/index.ex:546
 #, elixir-autogen, elixir-format
 msgid "never counted"
@@ -1206,7 +1206,7 @@ msgstr ""
 #: lib/estoque_os_web/live/box_live/lookup.ex:183
 #: lib/estoque_os_web/live/box_live/show.ex:18
 #: lib/estoque_os_web/live/box_live/show.ex:42
-#: lib/estoque_os_web/live/box_live/show.ex:418
+#: lib/estoque_os_web/live/box_live/show.ex:403
 #, elixir-autogen, elixir-format
 msgid "Box %{code}"
 msgstr ""
@@ -1217,7 +1217,7 @@ msgid "Box %{code} created."
 msgstr ""
 
 #: lib/estoque_os_web/live/box_live/index.ex:260
-#: lib/estoque_os_web/live/box_live/show.ex:348
+#: lib/estoque_os_web/live/box_live/show.ex:362
 #, elixir-autogen, elixir-format
 msgid "Box %{code} moved to %{location}."
 msgstr ""
@@ -1228,7 +1228,7 @@ msgstr ""
 msgid "Box code"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:376
+#: lib/estoque_os_web/live/box_live/show.ex:390
 #, elixir-autogen, elixir-format
 msgid "Box marked as counted today."
 msgstr ""
@@ -1301,13 +1301,13 @@ msgstr ""
 msgid "Locations"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:52
+#: lib/estoque_os_web/live/box_live/show.ex:53
 #, elixir-autogen, elixir-format
 msgid "Mark as counted"
 msgstr ""
 
 #: lib/estoque_os_web/live/box_live/index.ex:196
-#: lib/estoque_os_web/live/box_live/show.ex:124
+#: lib/estoque_os_web/live/box_live/show.ex:126
 #, elixir-autogen, elixir-format
 msgid "Move"
 msgstr ""
@@ -1318,9 +1318,9 @@ msgid "Move to"
 msgstr ""
 
 #: lib/estoque_os_web/live/box_live/index.ex:196
-#: lib/estoque_os_web/live/box_live/show.ex:70
-#: lib/estoque_os_web/live/box_live/show.ex:123
-#: lib/estoque_os_web/live/box_live/show.ex:203
+#: lib/estoque_os_web/live/box_live/show.ex:71
+#: lib/estoque_os_web/live/box_live/show.ex:125
+#: lib/estoque_os_web/live/box_live/show.ex:205
 #, elixir-autogen, elixir-format
 msgid "Moving..."
 msgstr ""
@@ -1347,19 +1347,19 @@ msgid "Presumed contents"
 msgstr ""
 
 #: lib/estoque_os_web/live/box_live/index.ex:279
-#: lib/estoque_os_web/live/box_live/show.ex:367
+#: lib/estoque_os_web/live/box_live/show.ex:381
 #, elixir-autogen, elixir-format
 msgid "The box could not be moved."
 msgstr ""
 
 #: lib/estoque_os_web/live/box_live/index.ex:268
-#: lib/estoque_os_web/live/box_live/show.ex:356
+#: lib/estoque_os_web/live/box_live/show.ex:370
 #, elixir-autogen, elixir-format
 msgid "The box is already there."
 msgstr ""
 
 #: lib/estoque_os_web/live/box_live/lookup.ex:191
-#: lib/estoque_os_web/live/box_live/show.ex:82
+#: lib/estoque_os_web/live/box_live/show.ex:84
 #, elixir-autogen, elixir-format
 msgid "This box is empty."
 msgstr ""
@@ -1425,7 +1425,7 @@ msgstr ""
 msgid "Count of box %{code}"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:49
+#: lib/estoque_os_web/live/box_live/show.ex:50
 #, elixir-autogen, elixir-format
 msgid "Count this box"
 msgstr ""
@@ -1740,7 +1740,7 @@ msgstr ""
 msgid "The return could not be recorded."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:315
+#: lib/estoque_os_web/live/box_live/show.ex:324
 #: lib/estoque_os_web/live/issue_live/index.ex:678
 #: lib/estoque_os_web/live/issue_live/index.ex:682
 #: lib/estoque_os_web/live/issue_live/index.ex:787
@@ -2317,7 +2317,7 @@ msgstr ""
 msgid "Now called %{name}."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:222
+#: lib/estoque_os_web/live/box_live/show.ex:231
 #: lib/estoque_os_web/live/location_live/index.ex:218
 #, elixir-autogen, elixir-format
 msgid "Rename"
@@ -3075,7 +3075,7 @@ msgid "Nothing has been received yet. Import an invoice, or record what arrived 
 msgstr ""
 
 #: lib/estoque_os_web/live/box_live/lookup.ex:192
-#: lib/estoque_os_web/live/box_live/show.ex:83
+#: lib/estoque_os_web/live/box_live/show.ex:85
 #, elixir-autogen, elixir-format
 msgid "Nothing is recorded inside it right now."
 msgstr ""
@@ -3165,7 +3165,7 @@ msgstr ""
 msgid "Recipe"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:78
+#: lib/estoque_os_web/live/box_live/show.ex:80
 #, elixir-autogen, elixir-format
 msgid "What is inside"
 msgstr ""
@@ -3369,7 +3369,8 @@ msgstr ""
 msgid "Pick another location, or bring goods in first."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:507
+#: lib/estoque_os_web/live/box_live/show.ex:476
+#: lib/estoque_os_web/live/box_live/show.ex:529
 #: lib/estoque_os_web/live/entry_live/new.ex:566
 #: lib/estoque_os_web/live/kit_live/show.ex:759
 #: lib/estoque_os_web/live/receipt_live/show.ex:574
@@ -3382,8 +3383,8 @@ msgstr ""
 msgid "Box %{code} is at %{location}. Move it first, or use another."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:403
-#: lib/estoque_os_web/live/box_live/show.ex:515
+#: lib/estoque_os_web/live/box_live/show.ex:484
+#: lib/estoque_os_web/live/box_live/show.ex:537
 #: lib/estoque_os_web/live/kit_live/show.ex:767
 #: lib/estoque_os_web/live/product_live/show.ex:55
 #: lib/estoque_os_web/live/receipt_live/show.ex:582
@@ -3401,8 +3402,8 @@ msgstr ""
 msgid "New box(es) created here: %{codes}"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:409
-#: lib/estoque_os_web/live/box_live/show.ex:521
+#: lib/estoque_os_web/live/box_live/show.ex:490
+#: lib/estoque_os_web/live/box_live/show.ex:543
 #: lib/estoque_os_web/live/entry_live/new.ex:581
 #: lib/estoque_os_web/live/kit_live/show.ex:773
 #: lib/estoque_os_web/live/receipt_live/show.ex:588
@@ -3442,7 +3443,7 @@ msgid "per %{unit}"
 msgstr ""
 
 #: lib/estoque_os_web/live/box_live/index.ex:275
-#: lib/estoque_os_web/live/box_live/show.ex:363
+#: lib/estoque_os_web/live/box_live/show.ex:377
 #, elixir-autogen, elixir-format
 msgid "A box goes to a mission through the load-out, which records the trip."
 msgstr ""
@@ -3561,43 +3562,43 @@ msgstr ""
 msgid "%{from} → %{to}"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:263
+#: lib/estoque_os_web/live/box_live/show.ex:272
 #, elixir-autogen, elixir-format
 msgid "%{quantity} moved into %{code}."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:121
+#: lib/estoque_os_web/live/box_live/show.ex:123
 #, elixir-autogen, elixir-format
 msgid "Box to move into"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:115
+#: lib/estoque_os_web/live/box_live/show.ex:117
 #, elixir-autogen, elixir-format
 msgid "How much to move"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:500
+#: lib/estoque_os_web/live/box_live/show.ex:522
 #, elixir-autogen, elixir-format
 msgid "Say which box it moves into."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:282
+#: lib/estoque_os_web/live/box_live/show.ex:291
 #, elixir-autogen, elixir-format
 msgid "That is the box it is already in."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:285
-#: lib/estoque_os_web/live/box_live/show.ex:472
+#: lib/estoque_os_web/live/box_live/show.ex:294
+#: lib/estoque_os_web/live/box_live/show.ex:457
 #, elixir-autogen, elixir-format
 msgid "The goods could not be moved."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:275
+#: lib/estoque_os_web/live/box_live/show.ex:284
 #, elixir-autogen, elixir-format
 msgid "This box only holds %{available}."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:279
+#: lib/estoque_os_web/live/box_live/show.ex:288
 #, elixir-autogen, elixir-format
 msgid "Type how much to move."
 msgstr ""
@@ -3833,17 +3834,17 @@ msgstr ""
 msgid "which box"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:71
+#: lib/estoque_os_web/live/box_live/show.ex:72
 #, elixir-autogen, elixir-format
 msgid "Carry the box there"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:97
+#: lib/estoque_os_web/live/box_live/show.ex:99
 #, elixir-autogen, elixir-format
 msgid "Re-box into"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:60
+#: lib/estoque_os_web/live/box_live/show.ex:61
 #, elixir-autogen, elixir-format
 msgid "Where to carry this box"
 msgstr ""
@@ -4505,56 +4506,56 @@ msgstr ""
 msgid "Counted quantity of %{product}"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:171
+#: lib/estoque_os_web/live/box_live/show.ex:176
 #, elixir-autogen, elixir-format
 msgid "How much of %{product} to put in"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:156
+#: lib/estoque_os_web/live/box_live/show.ex:161
 #, elixir-autogen, elixir-format
 msgid "Into this box"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:142
+#: lib/estoque_os_web/live/box_live/show.ex:147
 #, elixir-autogen, elixir-format
 msgid "It cannot travel until it is in one."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:152
+#: lib/estoque_os_web/live/box_live/show.ex:157
 #, elixir-autogen, elixir-format
 msgid "Loose"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:141
+#: lib/estoque_os_web/live/box_live/show.ex:146
 #, elixir-autogen, elixir-format
 msgid "Loose here, with no box"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:174
+#: lib/estoque_os_web/live/box_live/show.ex:179
 #, elixir-autogen, elixir-format
 msgid "Put in %{box}"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:304
+#: lib/estoque_os_web/live/box_live/show.ex:313
 #: lib/estoque_os_web/live/product_live/show.ex:74
 #, elixir-autogen, elixir-format
 msgid "Stored in %{box}."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:173
+#: lib/estoque_os_web/live/box_live/show.ex:178
 #: lib/estoque_os_web/live/product_live/show.ex:349
 #, elixir-autogen, elixir-format
 msgid "Storing..."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:318
+#: lib/estoque_os_web/live/box_live/show.ex:327
 #: lib/estoque_os_web/live/product_live/show.ex:61
 #: lib/estoque_os_web/live/product_live/show.ex:89
 #, elixir-autogen, elixir-format
 msgid "That could not be stored."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:311
+#: lib/estoque_os_web/live/box_live/show.ex:320
 #: lib/estoque_os_web/live/product_live/show.ex:82
 #, elixir-autogen, elixir-format
 msgid "There is only %{available} loose here."
@@ -5608,122 +5609,117 @@ msgstr ""
 msgid "%{from} emptied into %{to}"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:481
+#: lib/estoque_os_web/live/box_live/show.ex:499
 #, elixir-autogen, elixir-format
 msgid "Another box already uses that code."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:450
+#: lib/estoque_os_web/live/box_live/show.ex:435
 #, elixir-autogen, elixir-format
 msgid "Box %{code} reopened."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:434
+#: lib/estoque_os_web/live/box_live/show.ex:419
 #, elixir-autogen, elixir-format
 msgid "Box %{code} retired."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:419
+#: lib/estoque_os_web/live/box_live/show.ex:404
 #, elixir-autogen, elixir-format
 msgid "Box renamed to %{code}."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:200
+#: lib/estoque_os_web/live/box_live/show.ex:201
 #, elixir-autogen, elixir-format
 msgid "Box to move everything into"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:238
+#: lib/estoque_os_web/live/box_live/show.ex:247
 #, elixir-autogen, elixir-format
 msgid "Empty it first."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:438
+#: lib/estoque_os_web/live/box_live/show.ex:423
 #, elixir-autogen, elixir-format
 msgid "Empty the box before retiring it."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:195
+#: lib/estoque_os_web/live/box_live/show.ex:196
 #, elixir-autogen, elixir-format
 msgid "Empty this box into another"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:462
+#: lib/estoque_os_web/live/box_live/show.ex:447
 #, elixir-autogen, elixir-format
 msgid "Everything moved into %{code}."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:204
+#: lib/estoque_os_web/live/box_live/show.ex:206
 #, elixir-autogen, elixir-format
 msgid "Move everything"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:218
+#: lib/estoque_os_web/live/box_live/show.ex:227
 #, elixir-autogen, elixir-format
 msgid "New box code"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:395
-#, elixir-autogen, elixir-format
-msgid "No box here wears that code. Create it on the Boxes screen first."
-msgstr ""
-
-#: lib/estoque_os_web/live/box_live/show.ex:212
+#: lib/estoque_os_web/live/box_live/show.ex:221
 #, elixir-autogen, elixir-format
 msgid "Rename this box"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:221
+#: lib/estoque_os_web/live/box_live/show.ex:230
 #, elixir-autogen, elixir-format
 msgid "Renaming..."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:241
+#: lib/estoque_os_web/live/box_live/show.ex:250
 #, elixir-autogen, elixir-format
 msgid "Reopen this box"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:235
+#: lib/estoque_os_web/live/box_live/show.ex:244
 #, elixir-autogen, elixir-format
 msgid "Retire this box"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:385
+#: lib/estoque_os_web/live/box_live/show.ex:469
 #, elixir-autogen, elixir-format
 msgid "Say which box to empty it into."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:466
+#: lib/estoque_os_web/live/box_live/show.ex:451
 #, elixir-autogen, elixir-format
 msgid "That is this very box."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:487
+#: lib/estoque_os_web/live/box_live/show.ex:505
 #, elixir-autogen, elixir-format
 msgid "The box could not be renamed."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:441
+#: lib/estoque_os_web/live/box_live/show.ex:426
 #, elixir-autogen, elixir-format
 msgid "The box could not be retired."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:469
+#: lib/estoque_os_web/live/box_live/show.ex:454
 #, elixir-autogen, elixir-format
 msgid "This box is already empty."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:185
+#: lib/estoque_os_web/live/box_live/show.ex:190
 #, elixir-autogen, elixir-format
 msgid "This box is retired: it is hidden from listings and pickers."
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:182
+#: lib/estoque_os_web/live/box_live/show.ex:187
 #, elixir-autogen, elixir-format
 msgid "Tidy the box"
 msgstr ""
 
-#: lib/estoque_os_web/live/box_live/show.ex:483
+#: lib/estoque_os_web/live/box_live/show.ex:501
 #, elixir-autogen, elixir-format
 msgid "Type a code for the box."
 msgstr ""
@@ -5887,4 +5883,9 @@ msgstr ""
 #: lib/estoque_os_web/components/layouts.ex:99
 #, elixir-autogen, elixir-format
 msgid "Show or hide amounts"
+msgstr ""
+
+#: lib/estoque_os_web/live/box_live/show.ex:202
+#, elixir-autogen, elixir-format
+msgid "Pick an existing box, or type a new code to create one here."
 msgstr ""
