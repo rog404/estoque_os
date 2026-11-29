@@ -45,32 +45,34 @@ defmodule EstoqueOSWeb.BoxLive.Show do
         </:subtitle>
         <:actions>
           <.write_gate may={@role_may_write?} allowed={@controls_enabled?}>
-            <.button navigate={~p"/boxes/#{@box}/count"} variant="primary" class="btn-sm">
-              {gettext("Count this box")}
-            </.button>
-            <.button phx-click="verify" class="btn-sm">
-              {gettext("Mark as counted")}
-            </.button>
-
-            <form id="move-form" phx-submit="move" class="flex items-center gap-2">
-              <%!-- As in the Boxes listing: mission and transit are reached only by load-out. --%>
-              <select
-                name="location_id"
-                class="select select-sm select-bordered"
-                aria-label={gettext("Where to carry this box")}
-              >
-                <option
-                  :for={location <- @by_hand}
-                  value={location.id}
-                  disabled={location.id == @box.location_id}
-                >
-                  {location.name}
-                </option>
-              </select>
-              <.button class="btn-sm" phx-disable-with={gettext("Moving...")}>
-                {gettext("Carry the box there")}
+            <div class="flex flex-wrap items-center gap-2">
+              <.button navigate={~p"/boxes/#{@box}/count"} variant="primary" class="btn-sm">
+                {gettext("Count this box")}
               </.button>
-            </form>
+              <.button phx-click="verify" class="btn-sm">
+                {gettext("Mark as counted")}
+              </.button>
+
+              <form id="move-form" phx-submit="move" class="flex items-center gap-2">
+                <%!-- As in the Boxes listing: mission and transit are reached only by load-out. --%>
+                <select
+                  name="location_id"
+                  class="select select-sm select-bordered"
+                  aria-label={gettext("Where to carry this box")}
+                >
+                  <option
+                    :for={location <- @by_hand}
+                    value={location.id}
+                    disabled={location.id == @box.location_id}
+                  >
+                    {location.name}
+                  </option>
+                </select>
+                <.button class="btn-sm" phx-disable-with={gettext("Moving...")}>
+                  {gettext("Carry the box there")}
+                </.button>
+              </form>
+            </div>
           </.write_gate>
         </:actions>
       </.header>
@@ -126,7 +128,10 @@ defmodule EstoqueOSWeb.BoxLive.Show do
 
                 <%!-- Deliberate exception to "always render, never :if": this banner is a decision to answer before anything else and holds the next tap inside itself; reserving its height in every row would leave a table of blank space. --%>
                 <.new_box_confirm
-                  :if={@new_box && @new_box.lot_id == to_string(row.lot_id)}
+                  :if={
+                    @new_box && @new_box.kind == :rebox &&
+                      @new_box.lot_id == to_string(row.lot_id)
+                  }
                   code={@new_box.code}
                   class="basis-full text-left"
                 />
@@ -185,11 +190,7 @@ defmodule EstoqueOSWeb.BoxLive.Show do
             {gettext("This box is retired: it is hidden from listings and pickers.")}
           </div>
 
-          <.write_gate
-            :if={@contents != [] and @siblings != []}
-            may={true}
-            allowed={@controls_enabled?}
-          >
+          <.write_gate :if={@contents != []} may={true} allowed={@controls_enabled?}>
             <form id="empty-box-form" phx-submit="empty_box" class="flex flex-wrap items-end gap-2">
               <div class="flex flex-col gap-1">
                 <span class="text-sm font-medium">{gettext("Empty this box into another")}</span>
@@ -198,12 +199,20 @@ defmodule EstoqueOSWeb.BoxLive.Show do
                   boxes={@siblings}
                   list_id="sibling-boxes"
                   label={gettext("Box to move everything into")}
+                  hint={gettext("Pick an existing box, or type a new code to create one here.")}
                 />
               </div>
               <.button class="btn-sm" phx-disable-with={gettext("Moving...")}>
                 {gettext("Move everything")}
               </.button>
             </form>
+
+            <%!-- Shown only when the typed code names no box here, so moving everything can create it. --%>
+            <.new_box_confirm
+              :if={@new_box && @new_box.kind == :empty}
+              code={@new_box.code}
+              class="mt-2"
+            />
           </.write_gate>
 
           <.write_gate may={true} allowed={@controls_enabled?}>
@@ -325,11 +334,16 @@ defmodule EstoqueOSWeb.BoxLive.Show do
 
   # Replays the held submission with permission to create the box.
   def handle_event("confirm_new_box", _params, socket) do
-    %{lot_id: lot_id, params: params} = socket.assigns.new_box
+    new_box = socket.assigns.new_box
+    socket = assign(socket, :new_box, nil)
 
-    socket
-    |> assign(:new_box, nil)
-    |> rebox(lot_id, params, create: true)
+    case new_box do
+      %{kind: :empty, params: params} ->
+        empty_box(socket, params, create: true)
+
+      %{kind: :rebox, lot_id: lot_id, params: params} ->
+        rebox(socket, lot_id, params, create: true)
+    end
   end
 
   def handle_event("cancel_new_box", _params, socket) do
@@ -378,36 +392,7 @@ defmodule EstoqueOSWeb.BoxLive.Show do
   end
 
   def handle_event("empty_box", %{"box_code" => code}, socket) do
-    box = socket.assigns.box
-
-    case Locations.resolve_box(code, box.location_id, create: false) do
-      {:ok, nil} ->
-        {:noreply, put_flash(socket, :error, gettext("Say which box to empty it into."))}
-
-      {:ok, target} ->
-        do_empty(socket, target)
-
-      {:unknown, _code} ->
-        {:noreply,
-         put_flash(
-           socket,
-           :error,
-           gettext("No box here wears that code. Create it on the Boxes screen first.")
-         )}
-
-      {:error, {:box_elsewhere, elsewhere}} ->
-        {:noreply,
-         put_flash(
-           socket,
-           :error,
-           gettext("Box %{code} is somewhere else. Move it first, or use another.",
-             code: elsewhere.code
-           )
-         )}
-
-      {:error, _reason} ->
-        {:noreply, put_flash(socket, :error, gettext("That box code could not be used."))}
-    end
+    empty_box(socket, %{"box_code" => code}, create: false)
   end
 
   def handle_event("rename", %{"code" => code}, socket) do
@@ -473,6 +458,39 @@ defmodule EstoqueOSWeb.BoxLive.Show do
     end
   end
 
+  defp empty_box(socket, params, opts) do
+    box = socket.assigns.box
+
+    case Locations.resolve_box(params["box_code"], box.location_id, opts) do
+      {:unknown, code} ->
+        {:noreply, assign(socket, :new_box, %{code: code, kind: :empty, params: params})}
+
+      {:ok, nil} ->
+        {:noreply, put_flash(socket, :error, gettext("Say which box to empty it into."))}
+
+      {:ok, target} ->
+        do_empty(socket, target)
+
+      {:created, target} ->
+        socket
+        |> put_flash(:info, gettext("Box %{code} created here.", code: target.code))
+        |> do_empty(target)
+
+      {:error, {:box_elsewhere, elsewhere}} ->
+        {:noreply,
+         put_flash(
+           socket,
+           :error,
+           gettext("Box %{code} is somewhere else. Move it first, or use another.",
+             code: elsewhere.code
+           )
+         )}
+
+      {:error, _reason} ->
+        {:noreply, put_flash(socket, :error, gettext("That box code could not be used."))}
+    end
+  end
+
   # The box code is required and unique; say which rule the typed code broke.
   defp rename_error(%Ecto.Changeset{errors: errors}) do
     case errors[:code] do
@@ -494,7 +512,11 @@ defmodule EstoqueOSWeb.BoxLive.Show do
     case Locations.resolve_box(params["box_code"], box.location_id, opts) do
       {:unknown, code} ->
         {:noreply,
-         assign(socket, :new_box, %{code: code, lot_id: to_string(lot_id), params: params})}
+         assign(
+           socket,
+           :new_box,
+           %{code: code, kind: :rebox, lot_id: to_string(lot_id), params: params}
+         )}
 
       {:ok, nil} ->
         {:noreply, put_flash(socket, :error, gettext("Say which box it moves into."))}

@@ -297,6 +297,26 @@ defmodule EstoqueOSWeb.BoxLiveTest do
       assert Locations.box_contents(box) == []
     end
 
+    test "offers to create the target box when the typed code is unknown", %{
+      conn: conn,
+      box: box
+    } do
+      {:ok, view, _html} = live(conn, ~p"/boxes/#{box}")
+
+      html = view |> element("#empty-box-form") |> render_submit(%{"box_code" => "ZZ99"})
+
+      assert html =~ "Criar a caixa ZZ99?"
+      refute Locations.box_contents(box) == []
+
+      html = view |> element("#confirm-new-box") |> render_click()
+
+      assert html =~ "Tudo movido para ZZ99"
+      created = Locations.resolve_box("ZZ99", box.location_id, create: false)
+      assert {:ok, target} = created
+      assert Decimal.equal?(Inventory.balance(box_id: target.id), Decimal.new(300))
+      assert Locations.box_contents(box) == []
+    end
+
     test "renames the box from its own page", %{conn: conn, box: box} do
       {:ok, view, _html} = live(conn, ~p"/boxes/#{box}")
 
