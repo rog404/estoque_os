@@ -66,8 +66,10 @@ defmodule EstoqueOSWeb.BoxCountTest do
       assert position(html, "AUC1") < position(html, "AU01")
     end
 
-    test "the guided list is gone, and so is its address", %{conn: conn} do
-      assert conn |> get("/audit") |> Map.fetch!(:status) == 404
+    test "the guided queue has its own address again", %{conn: conn} do
+      # The box list is still the queue; the guided mini-audit at /audit is a
+      # second view onto the same ranking (see audit_live_test.exs).
+      assert conn |> get("/audit") |> Map.fetch!(:status) == 200
     end
 
     test "a box with nothing in it sinks to the bottom", %{

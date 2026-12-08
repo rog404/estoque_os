@@ -11,18 +11,18 @@
 msgid ""
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:538
-#: lib/estoque_os_web/components/layouts.ex:553
+#: lib/estoque_os_web/components/layouts.ex:544
+#: lib/estoque_os_web/components/layouts.ex:559
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:545
+#: lib/estoque_os_web/components/layouts.ex:551
 #, elixir-autogen, elixir-format
 msgid "Something went wrong!"
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:530
+#: lib/estoque_os_web/components/layouts.ex:536
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr ""
@@ -1293,7 +1293,7 @@ msgstr ""
 msgid "Location name"
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:340
+#: lib/estoque_os_web/components/layouts.ex:346
 #: lib/estoque_os_web/live/location_live/index.ex:18
 #: lib/estoque_os_web/live/location_live/index.ex:89
 #: lib/estoque_os_web/live/location_live/index.ex:133
@@ -1425,6 +1425,7 @@ msgstr ""
 msgid "Count of box %{code}"
 msgstr ""
 
+#: lib/estoque_os_web/live/audit_live/index.ex:70
 #: lib/estoque_os_web/live/box_live/show.ex:50
 #, elixir-autogen, elixir-format
 msgid "Count this box"
@@ -1592,7 +1593,7 @@ msgstr ""
 msgid "Into box"
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:346
+#: lib/estoque_os_web/components/layouts.ex:352
 #: lib/estoque_os_web/live/kit_live/index.ex:23
 #: lib/estoque_os_web/live/kit_live/index.ex:46
 #: lib/estoque_os_web/live/kit_live/show.ex:131
@@ -1807,7 +1808,7 @@ msgstr ""
 msgid "Adjustments by reason"
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:379
+#: lib/estoque_os_web/components/layouts.ex:385
 #: lib/estoque_os_web/live/audit_report_live/index.ex:24
 #: lib/estoque_os_web/live/audit_report_live/index.ex:75
 #, elixir-autogen, elixir-format
@@ -1985,7 +1986,7 @@ msgstr ""
 msgid "Operation"
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:362
+#: lib/estoque_os_web/components/layouts.ex:368
 #, elixir-autogen, elixir-format
 msgid "Reports"
 msgstr ""
@@ -2407,7 +2408,7 @@ msgstr ""
 msgid "Certificate"
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:385
+#: lib/estoque_os_web/components/layouts.ex:391
 #: lib/estoque_os_web/live/issue_live/list.ex:28
 #: lib/estoque_os_web/live/issue_live/list.ex:67
 #, elixir-autogen, elixir-format
@@ -2627,7 +2628,7 @@ msgstr ""
 msgid "Mission %{name} created."
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:391
+#: lib/estoque_os_web/components/layouts.ex:397
 #: lib/estoque_os_web/live/mission_live/index.ex:19
 #: lib/estoque_os_web/live/mission_live/index.ex:32
 #: lib/estoque_os_web/live/mission_live/index.ex:85
@@ -4402,7 +4403,7 @@ msgstr ""
 msgid "Sale price (unit)"
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:366
+#: lib/estoque_os_web/components/layouts.ex:372
 #: lib/estoque_os_web/live/sales_report_live/index.ex:26
 #: lib/estoque_os_web/live/sales_report_live/index.ex:53
 #, elixir-autogen, elixir-format
@@ -4608,7 +4609,7 @@ msgstr ""
 msgid "Expected arrival"
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:373
+#: lib/estoque_os_web/components/layouts.ex:379
 #: lib/estoque_os_web/live/shipment_live/declaration.ex:38
 #: lib/estoque_os_web/live/transit_live/index.ex:19
 #: lib/estoque_os_web/live/transit_live/index.ex:38
@@ -5438,7 +5439,7 @@ msgstr ""
 msgid "box \"%{code}\" is at %{location} — move it before counting it here"
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:334
+#: lib/estoque_os_web/components/layouts.ex:340
 #, elixir-autogen, elixir-format
 msgid "Look up a box"
 msgstr ""
@@ -5769,7 +5770,7 @@ msgstr ""
 msgid "The whole stock, every column."
 msgstr ""
 
-#: lib/estoque_os_web/components/layouts.ex:353
+#: lib/estoque_os_web/components/layouts.ex:359
 #: lib/estoque_os_web/live/stock_live/spreadsheet.ex:26
 #, elixir-autogen, elixir-format
 msgid "Spreadsheets"
@@ -5888,4 +5889,35 @@ msgstr ""
 #: lib/estoque_os_web/live/box_live/show.ex:202
 #, elixir-autogen, elixir-format
 msgid "Pick an existing box, or type a new code to create one here."
+msgstr ""
+
+#: lib/estoque_os_web/live/audit_live/index.ex:51
+#, elixir-autogen, elixir-format
+msgid "%{quantity} units in %{count} lot(s)"
+msgstr ""
+
+#: lib/estoque_os_web/live/audit_live/index.ex:29
+#, elixir-autogen, elixir-format
+msgid "Count a few boxes well instead of pretending a full inventory is possible."
+msgstr ""
+
+#: lib/estoque_os_web/components/layouts.ex:334
+#, elixir-autogen, elixir-format
+msgid "Count boxes"
+msgstr ""
+
+#: lib/estoque_os_web/live/audit_live/index.ex:18
+#: lib/estoque_os_web/live/audit_live/index.ex:27
+#, elixir-autogen, elixir-format
+msgid "Mini-audit"
+msgstr ""
+
+#: lib/estoque_os_web/live/audit_live/index.ex:36
+#, elixir-autogen, elixir-format
+msgid "No box holds stock yet."
+msgstr ""
+
+#: lib/estoque_os_web/live/audit_live/index.ex:37
+#, elixir-autogen, elixir-format
+msgid "When boxes hold stock, the ones most worth counting show up here first."
 msgstr ""

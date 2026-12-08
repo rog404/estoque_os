@@ -224,6 +224,9 @@ defmodule EstoqueOSWeb.Router do
         {EstoqueOSWeb.UserAuth, :require_password_not_pending}
       ] do
       live "/boxes", BoxLive.Index, :index
+      # The guided queue: which box to open first, and why. Read-only; the
+      # count itself lives at `/boxes/:id/count` in the writing session.
+      live "/audit", AuditLive.Index, :index
       # Before `/boxes/:id`, or "lookup" is captured as an :id.
       live "/boxes/lookup", BoxLive.Lookup, :index
       live "/boxes/:id", BoxLive.Show, :show
