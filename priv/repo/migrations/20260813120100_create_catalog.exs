@@ -9,6 +9,19 @@ defmodule EstoqueOS.Repo.Migrations.CreateCatalog do
 
   use Ecto.Migration
 
+  # Postgres checks the digit shape with a regex (`~`); SQLite has no regex
+  # operator, so it uses GLOB with one `[0-9]` class per digit, which matches
+  # the whole value and so pins the exact length too.
+  defp postgres?, do: repo().__adapter__() == Ecto.Adapters.Postgres
+
+  defp exactly_digits(column, count) do
+    if postgres?() do
+      "#{column} ~ '^[0-9]{#{count}}$'"
+    else
+      "#{column} GLOB '#{String.duplicate("[0-9]", count)}'"
+    end
+  end
+
   def change do
     create table(:suppliers) do
       add :cnpj, :string, size: 14, null: false
@@ -27,7 +40,7 @@ defmodule EstoqueOS.Repo.Migrations.CreateCatalog do
     create unique_index(:suppliers, [:cnpj])
 
     create constraint(:suppliers, :suppliers_cnpj_must_have_14_digits,
-             check: "cnpj ~ '^[0-9]{14}$'"
+             check: exactly_digits("cnpj", 14)
            )
 
     create table(:product_groups) do
@@ -82,7 +95,7 @@ defmodule EstoqueOS.Repo.Migrations.CreateCatalog do
     create index(:products, [:ncm])
 
     create constraint(:products, :products_ncm_must_have_8_digits,
-             check: "ncm is null or ncm ~ '^[0-9]{8}$'"
+             check: "ncm is null or #{exactly_digits("ncm", 8)}"
            )
 
     create constraint(:products, :products_min_stock_override_must_not_be_negative,
@@ -104,8 +117,13 @@ defmodule EstoqueOS.Repo.Migrations.CreateCatalog do
       timestamps(type: :utc_datetime)
     end
 
-    create unique_index(:product_identifiers, [:kind, :value, :supplier_id],
-             nulls_distinct: false
+    # nulls_distinct is Postgres-only. On SQLite the same columns are indexed so
+    # the upsert conflict_target still resolves; NULL supplier_id rows are not
+    # de-duplicated there (documented in docs/desktop-spike.md).
+    create unique_index(
+             :product_identifiers,
+             [:kind, :value, :supplier_id],
+             if(postgres?(), do: [nulls_distinct: false], else: [])
            )
 
     create index(:product_identifiers, [:product_id])

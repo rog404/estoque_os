@@ -163,6 +163,13 @@ defmodule EstoqueOS.Accounts do
   end
 
   @doc """
+  How many accounts exist. Used to seed a first admin on an empty local base.
+  """
+  def count_users do
+    Repo.aggregate(User, :count)
+  end
+
+  @doc """
   Generates a session token.
   """
   def generate_user_session_token(user) do

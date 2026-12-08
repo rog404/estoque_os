@@ -29,6 +29,11 @@ defmodule EstoqueOS.Repo.Migrations.CreateInventory do
 
   use Ecto.Migration
 
+  # nulls_distinct is Postgres-only; the offline SQLite build indexes the same
+  # columns without it (see docs/desktop-spike.md).
+  defp postgres?, do: repo().__adapter__() == Ecto.Adapters.Postgres
+  defp distinct_nulls_opt, do: if(postgres?(), do: [nulls_distinct: false], else: [])
+
   def change do
     # Tree: warehouse(s) -> mission sites -> transit. "transit" mirrors the
     # accounting concept of estoque em trânsito.
@@ -77,7 +82,7 @@ defmodule EstoqueOS.Repo.Migrations.CreateInventory do
       timestamps(type: :utc_datetime)
     end
 
-    create unique_index(:lots, [:product_id, :lot_number], nulls_distinct: false)
+    create unique_index(:lots, [:product_id, :lot_number], distinct_nulls_opt())
     create index(:lots, [:expires_on])
 
     create constraint(:lots, :lots_manufactured_before_expiry,
@@ -183,7 +188,7 @@ defmodule EstoqueOS.Repo.Migrations.CreateInventory do
       timestamps(type: :utc_datetime)
     end
 
-    create unique_index(:stock_snapshots, [:lot_id, :box_id, :location_id], nulls_distinct: false)
+    create unique_index(:stock_snapshots, [:lot_id, :box_id, :location_id], distinct_nulls_opt())
     create index(:stock_snapshots, [:location_id])
     create index(:stock_snapshots, [:box_id])
   end

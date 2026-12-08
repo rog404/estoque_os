@@ -24,7 +24,63 @@ if config_env() == :dev do
     ]
 end
 
-if config_env() == :prod do
+if config_env() == :prod and Application.get_env(:estoque_os, :desktop_build?) do
+  # --- Offline Windows desktop build (SQLite, single machine) ---------------
+  # No DATABASE_URL, no TLS: the data lives in a file next to the binary's data
+  # directory, and the server is bound to localhost only.
+  data_dir =
+    System.get_env("ESTOQUE_DATA_DIR") ||
+      Path.join(System.user_home!() || File.cwd!(), "EstoqueOS")
+
+  File.mkdir_p!(data_dir)
+
+  config :estoque_os, EstoqueOS.Repo,
+    database: Path.join(data_dir, "estoque_os.db"),
+    journal_mode: :wal,
+    pool_size: String.to_integer(System.get_env("POOL_SIZE") || "5")
+
+  # Generated and kept next to the data on first run, so sessions survive a
+  # restart without the operator ever setting an environment variable.
+  ensure_secret = fn path ->
+    case File.read(path) do
+      {:ok, secret} when byte_size(secret) >= 64 ->
+        String.trim(secret)
+
+      _ ->
+        secret = Base.encode64(:crypto.strong_rand_bytes(48))
+        File.write!(path, secret)
+        secret
+    end
+  end
+
+  secret_key_base =
+    System.get_env("SECRET_KEY_BASE") || ensure_secret.(Path.join(data_dir, "secret.key"))
+
+  port = String.to_integer(System.get_env("PORT") || "4000")
+
+  config :estoque_os, EstoqueOSWeb.Endpoint,
+    url: [host: "localhost", port: port, scheme: "http"],
+    http: [ip: {127, 0, 0, 1}, port: port],
+    secret_key_base: secret_key_base,
+    server: true
+
+  # First launch creates the schema and, if the base is empty, a starter admin.
+  config :estoque_os, :auto_migrate, true
+  config :estoque_os, :seed_admin, true
+
+  organization = Application.get_env(:estoque_os, :organization, [])
+
+  config :estoque_os, :organization,
+    name: System.get_env("ORGANIZATION_NAME") || Keyword.fetch!(organization, :name),
+    document: System.get_env("ORGANIZATION_DOCUMENT") || Keyword.fetch!(organization, :document),
+    address: System.get_env("ORGANIZATION_ADDRESS") || Keyword.fetch!(organization, :address),
+    contact: System.get_env("ORGANIZATION_CONTACT") || Keyword.fetch!(organization, :contact),
+    tax_note: System.get_env("ORGANIZATION_TAX_NOTE") || Keyword.fetch!(organization, :tax_note)
+else
+  :ok
+end
+
+if config_env() == :prod and not Application.get_env(:estoque_os, :desktop_build?) do
   database_url =
     System.get_env("DATABASE_URL") ||
       raise """

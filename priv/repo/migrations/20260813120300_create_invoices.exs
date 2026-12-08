@@ -9,6 +9,18 @@ defmodule EstoqueOS.Repo.Migrations.CreateInvoices do
 
   use Ecto.Migration
 
+  # Postgres checks the digit shape with a regex (`~`); SQLite has no regex
+  # operator, so it uses GLOB with one `[0-9]` class per digit.
+  defp postgres?, do: repo().__adapter__() == Ecto.Adapters.Postgres
+
+  defp exactly_digits(column, count) do
+    if postgres?() do
+      "#{column} ~ '^[0-9]{#{count}}$'"
+    else
+      "#{column} GLOB '#{String.duplicate("[0-9]", count)}'"
+    end
+  end
+
   def change do
     create table(:invoices) do
       add :supplier_id, references(:suppliers, on_delete: :restrict), null: false
@@ -30,7 +42,7 @@ defmodule EstoqueOS.Repo.Migrations.CreateInvoices do
     create index(:invoices, [:supplier_id])
 
     create constraint(:invoices, :invoices_access_key_must_have_44_digits,
-             check: "access_key ~ '^[0-9]{44}$'"
+             check: exactly_digits("access_key", 44)
            )
 
     create constraint(:invoices, :invoices_status_must_be_known,

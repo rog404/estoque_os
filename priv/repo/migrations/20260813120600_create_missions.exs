@@ -31,8 +31,13 @@ defmodule EstoqueOS.Repo.Migrations.CreateMissions do
 
   use Ecto.Migration
 
+  # The overlap exclusion below needs btree_gist, a Postgres extension. SQLite
+  # has no exclusion constraints, so the offline build skips it and enforces
+  # "one trip at a time in one place" in the application instead.
+  defp postgres?, do: repo().__adapter__() == Ecto.Adapters.Postgres
+
   def change do
-    execute "CREATE EXTENSION IF NOT EXISTS btree_gist", ""
+    if postgres?(), do: execute("CREATE EXTENSION IF NOT EXISTS btree_gist", "")
 
     create table(:missions) do
       add :name, :string, null: false
@@ -57,15 +62,17 @@ defmodule EstoqueOS.Repo.Migrations.CreateMissions do
              check: "tables IS NULL OR tables > 0"
            )
 
-    execute """
-            ALTER TABLE missions
-              ADD CONSTRAINT missions_must_not_overlap_at_a_place
-              EXCLUDE USING gist (
-                location_id WITH =,
-                daterange(starts_on, ends_on, '[]') WITH &&
-              )
-            """,
-            "ALTER TABLE missions DROP CONSTRAINT missions_must_not_overlap_at_a_place"
+    if postgres?() do
+      execute """
+              ALTER TABLE missions
+                ADD CONSTRAINT missions_must_not_overlap_at_a_place
+                EXCLUDE USING gist (
+                  location_id WITH =,
+                  daterange(starts_on, ends_on, '[]') WITH &&
+                )
+              """,
+              "ALTER TABLE missions DROP CONSTRAINT missions_must_not_overlap_at_a_place"
+    end
 
     alter table(:transactions) do
       add :mission_id, references(:missions, on_delete: :restrict)

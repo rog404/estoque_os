@@ -5,6 +5,10 @@ defmodule EstoqueOS.Application do
 
   @impl true
   def start(_type, _args) do
+    # Offline desktop build only: create/upgrade the schema before anything
+    # queries it. The cloud deploy migrates in its own step.
+    if Application.get_env(:estoque_os, :auto_migrate, false), do: EstoqueOS.Release.migrate()
+
     children = [
       EstoqueOSWeb.Telemetry,
       EstoqueOS.Repo,
@@ -15,7 +19,12 @@ defmodule EstoqueOS.Application do
     ]
 
     opts = [strategy: :one_for_one, name: EstoqueOS.Supervisor]
-    Supervisor.start_link(children, opts)
+
+    with {:ok, pid} <- Supervisor.start_link(children, opts) do
+      # Repo is up now, so a first admin can be inserted on an empty base.
+      if Application.get_env(:estoque_os, :seed_admin, false), do: EstoqueOS.Release.seed_admin()
+      {:ok, pid}
+    end
   end
 
   @impl true
