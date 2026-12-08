@@ -331,6 +331,12 @@ defmodule EstoqueOSWeb.Layouts do
             roles: ~w(admin manager logistics auditor marketing)
           },
           %{
+            label: gettext("Count boxes"),
+            path: ~p"/audit",
+            icon: "hero-check-circle",
+            roles: ~w(admin manager logistics auditor marketing)
+          },
+          %{
             label: gettext("Look up a box"),
             path: ~p"/boxes/lookup",
             icon: "hero-magnifying-glass",
