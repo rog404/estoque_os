@@ -21,6 +21,11 @@ binary — before committing to the offline-first sync work.
   downloads a prebuilt ERTS for the target; if none exists for this OTP on
   Windows, the build fails. That failure, or its absence, is the whole point of
   running the workflow.
+- That every native dependency (NIF) actually runs on Windows inside the `.exe`.
+  Burrito cross-builds from Linux, so each NIF needs a Windows artifact.
+  `bcrypt_elixir` ships none and is the blocker — the build can even succeed and
+  then crash at the first login (see "Native dependencies" below). `exqlite` does
+  ship one, so the database layer is fine.
 
 ## How the build is wired
 
@@ -74,6 +79,67 @@ slower than later ones.
   `%USERPROFILE%\EstoqueOS`).
 - `ESTOQUE_ADMIN_EMAIL` / `ESTOQUE_ADMIN_PASSWORD` — the seeded admin.
 - `SECRET_KEY_BASE` — overrides the generated session secret.
+
+## Native dependencies and the Windows build
+
+The BEAM itself is portable and Windows is a first-class Erlang/OTP target, with
+official `otp_win64_29.exe` installers. The risk in a single-`.exe` build is
+never the VM; it is the dependencies that compile C (NIFs). Burrito cross-builds
+the Windows target from Linux, so each NIF has to have a Windows artifact to go
+in the binary. A NIF compiled on the Linux build host produces a Linux `.so`,
+which cannot load on Windows.
+
+This app has two NIFs that matter:
+
+- **`exqlite` (SQLite) — fine.** Ships precompiled Windows binaries since 0.19,
+  so the database layer needs no C toolchain on the build host or the operator's
+  PC.
+- **`bcrypt_elixir` (password hashing) — the blocker.** Compiles its NIF with a
+  C compiler and ships no precompiled artifact. So the Windows cross-build either
+  has no bcrypt or, worse, bundles the Linux `.so` and builds a binary that runs
+  until the moment it hashes or verifies a password, then crashes. This is the
+  long-standing Windows pain point for the library.
+
+### Recommendation: move password hashing to `pbkdf2_elixir`
+
+`pbkdf2_elixir` is the same Comeonin family with the same API shape
+(`hash_pwd_salt/1`, `verify_pass/2`, `no_user_verify/0`), but it is **pure Elixir
+on top of `:crypto`** — no NIF, no C compiler, nothing to cross-build. `:crypto`
+is part of the ERTS Burrito already ships, so there is nothing extra to bundle.
+It also drops bcrypt's 72-byte password limit, so the `max: 72 bytes` check in
+`lib/estoque_os/accounts/user.ex` can relax (keeping it is harmless).
+
+The swap in `user.ex` is nearly mechanical — three call sites
+(`Bcrypt.hash_pwd_salt`, `Bcrypt.verify_pass`, `Bcrypt.no_user_verify`). The real
+question is the password hashes already stored, and it splits by build:
+
+- **Desktop (SQLite):** the database is created fresh on first launch and the
+  admin is seeded by `seed_admin/0`. There are no legacy bcrypt hashes, so a
+  pure-pbkdf2 build just works. This is what removes the last C-compilation risk
+  from the Windows binary.
+- **Cloud (Postgres):** holds real users with bcrypt (`$2b$…`) hashes.
+  `Pbkdf2.verify_pass/2` returns false against a bcrypt hash, so a blind swap
+  would lock every existing user out.
+
+Two ways to handle the cloud migration, to decide with the product owner:
+
+1. **Re-provision once (simplest, recommended).** The user base is tiny and
+   accounts are already handed out with a temporary password and
+   `must_reset_password`. At cutover, reset each account to a new temp password
+   with the existing `mix estoque.user` task and drop `bcrypt_elixir` entirely.
+   Least code, one small one-time disruption. A forced-reset flag alone is not
+   enough: login still verifies the old password first, and that verification
+   can no longer succeed once bcrypt is gone, so each account genuinely needs a
+   new temp password.
+2. **Verify-and-upgrade window (zero disruption).** Keep `bcrypt_elixir` as a
+   dependency only in the non-desktop build for a transition: on login, if the
+   stored hash is bcrypt, verify with bcrypt and re-hash with pbkdf2. Active
+   users migrate silently; drop bcrypt once the table holds only pbkdf2 hashes.
+   More moving parts, and it keeps the C NIF in the cloud build — never in the
+   desktop one, which is all that matters for Windows.
+
+Either way the desktop binary ships pbkdf2-only. Recommended: option 1, given the
+handful of accounts.
 
 ## SQLite caveats to resolve in the real build
 
