@@ -8,6 +8,8 @@ defmodule EstoqueOS.Release do
 
   @app :estoque_os
 
+  alias EstoqueOS.Accounts
+
   @doc """
   Runs every pending migration.
 
@@ -104,6 +106,26 @@ defmodule EstoqueOS.Release do
       true
     else
       false
+    end
+  end
+
+  @doc """
+  Creates a starter admin the first time the base is empty, so the operator of a
+  fresh offline build can log in. Credentials come from ESTOQUE_ADMIN_EMAIL /
+  ESTOQUE_ADMIN_PASSWORD, or a documented default, and the account must reset its
+  password on first login. Does nothing once any user exists.
+  """
+  def seed_admin do
+    if Accounts.count_users() == 0 do
+      email = System.get_env("ESTOQUE_ADMIN_EMAIL") || "admin@local"
+      password = System.get_env("ESTOQUE_ADMIN_PASSWORD") || "operacaosorriso"
+
+      case Accounts.create_user_with_temporary_password(email, "admin", password: password) do
+        {:ok, {user, _password}} -> {:ok, user}
+        {:error, _changeset} = error -> error
+      end
+    else
+      :noop
     end
   end
 

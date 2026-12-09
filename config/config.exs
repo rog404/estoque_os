@@ -18,6 +18,16 @@ config :estoque_os,
   ecto_repos: [EstoqueOS.Repo],
   generators: [timestamp_type: :utc_datetime]
 
+# The offline Windows desktop binary runs against a local SQLite file instead of
+# Postgres. An Ecto repo's adapter is fixed when the Repo module compiles, so the
+# choice is made here, at compile time, from LOCAL_DB. The cloud build leaves
+# LOCAL_DB unset and stays on Postgres. See docs/desktop-spike.md.
+desktop_build? = System.get_env("LOCAL_DB") == "sqlite"
+
+config :estoque_os,
+  desktop_build?: desktop_build?,
+  ecto_adapter: if(desktop_build?, do: Ecto.Adapters.SQLite3, else: Ecto.Adapters.Postgres)
+
 # Letterhead printed on the donation certificates. Placeholders, deliberately:
 # this repository is public, and the real registration and contact belong in the
 # deployment rather than in version control. `config/runtime.exs` reads them

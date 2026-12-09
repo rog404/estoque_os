@@ -1,11 +1,15 @@
 defmodule EstoqueOS.Repo.Migrations.CreateAccounts do
   use Ecto.Migration
 
+  # citext is a Postgres extension; the offline SQLite build uses a plain string
+  # (case-insensitive email matching is handled there at query time).
+  defp postgres?, do: repo().__adapter__() == Ecto.Adapters.Postgres
+
   def change do
-    execute "CREATE EXTENSION IF NOT EXISTS citext", ""
+    if postgres?(), do: execute("CREATE EXTENSION IF NOT EXISTS citext", "")
 
     create table(:users) do
-      add :email, :citext, null: false
+      add :email, if(postgres?(), do: :citext, else: :string), null: false
       add :hashed_password, :string
       add :confirmed_at, :utc_datetime
       # admin  everything, plus who else gets an account

@@ -39,6 +39,18 @@ defmodule EstoqueOS.MixProject do
       estoque_os: [
         steps: [&build_assets/1, :assemble, :tar],
         include_executables_for: [:unix]
+      ],
+      # The offline Windows binary. Build with:
+      #   LOCAL_DB=sqlite MIX_ENV=prod mix release desktop
+      # Burrito cross-builds from Linux; assets are digested first, in the same
+      # step the cloud release uses. See docs/desktop-spike.md.
+      desktop: [
+        steps: [&build_assets/1, :assemble, &Burrito.wrap/1],
+        burrito: [
+          targets: [
+            windows: [os: :windows, cpu: :x86_64]
+          ]
+        ]
       ]
     ]
   end
@@ -59,6 +71,12 @@ defmodule EstoqueOS.MixProject do
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.13"},
       {:postgrex, ">= 0.0.0"},
+      # Local, offline build only: the Windows desktop binary compiles against
+      # SQLite instead of Postgres (see config/config.exs and docs/desktop-spike.md).
+      {:ecto_sqlite3, "~> 0.17"},
+      # Wraps a BEAM release into a single executable per OS, cross-built from
+      # Linux. Used only by the `desktop` release; a build/release tool.
+      {:burrito, "~> 1.3", runtime: false},
       {:phoenix_html, "~> 4.1"},
       {:phoenix_live_reload, "~> 1.2", only: :dev},
       {:phoenix_live_view, "~> 1.2.0"},
